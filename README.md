@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MiniMax_AI-2.7-purple?style=for-the-badge" alt="MiniMax" />
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" />
 </p>
+
 ### 💡 简介 (Introduction)
 
 **Universal Video Deconstructor** 是一款轻量、强大的 **视频多模态内容拆解与 AI 创作重构工作站**。
