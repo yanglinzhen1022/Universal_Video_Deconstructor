@@ -8,9 +8,14 @@
   <img src="https://img.shields.io/badge/MiniMax_AI-2.7-purple?style=for-the-badge" alt="MiniMax" />
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" />
 </p>
-**Universal Video Deconstructor** 是一款为新媒体创作者、AI 视频导演和爆款内容研究员打造的原生 **多模态视频内容拆解与智能重构工作站**。
+### 💡 简介 (Introduction)
 
-只需粘贴一个视频直链或直接上传本地视频，系统将自动利用 **OpenCV** 进行像素级智能抽帧，结合 **MiniMax 2.7 多模态大模型 (MiniMax-Text-01)** 深度解构画面，精准提取黄金卖点、镜头特征和视觉细节，并生成适配 Kling (可灵)、Veo (Google)、Midjourney 等平台的专业 AI 创作提示词 (Prompt)。
+**Universal Video Deconstructor** 是一款轻量、强大的 **视频多模态内容拆解与 AI 创作重构工作站**。
+
+- **多模态解构**：自适应智能抽帧 (OpenCV) + 深度内容解析 (MiniMax 2.7)，自动提取视频黄金卖点与镜头动作细节。
+- **AI 创作辅助**：自动转译生成 Kling (可灵) / Veo (Google) / Midjourney 专业英文提示词 (Prompt)，支持在线编辑与一键复制。
+- **毫秒级缓存**：高性能本地 SQLite 双重缓存，二次请求同一视频秒级命中（仅需 **13 毫秒** 响应）。
+- **无缝播放代理**：内置支持 HTTP Range 协议的 CORS 流媒体代理，完美绕过视频跨域与平台防盗链。
 
 ---
 
@@ -37,46 +42,6 @@
     *   支持标准的 **HTTP Range 头部（206 Partial Content）分片流传输**，播放器可顺畅快进、快退与任意时间定位，流畅性达到原生播放体验。
     *   **SSRF 安全防范**：代理层对解析的主机进行 IP 深度过滤，禁止 loopback/private/link-local 等私有内网段请求，防止服务端请求伪造漏洞。
 
----
-
-## 🔄 系统工作流架构
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as 创作者 (User)
-    participant FE as React 工作台 (Frontend)
-    participant BE as FastAPI 服务端 (Backend)
-    participant DB as SQLite 数据库 (DB)
-    participant AI as MiniMax 2.7 (LLM)
-
-    User->>FE: 粘贴视频直链/上传本地文件
-    FE->>BE: 发起请求 (POST /analyze)
-    alt 若输入为网络直链 (启用缓存)
-        BE->>DB: 查询是否已有视频解析记录
-        alt 缓存命中 (Cache Hit)
-            DB-->>BE: 返回已存储的分析结果
-            BE-->>FE: 13ms 瞬间响应结果
-        end
-    end
-    
-    alt 缓存未命中/本地文件 (执行分析)
-        BE->>BE: 智能分析下载与抽帧 (OpenCV)
-        BE->>AI: 传输 Base64 截图帧 + 深度解构 Prompt
-        AI-->>BE: 返回结构化分析 Markdown 及英文 Prompt
-        alt 若为网络视频
-            BE->>DB: 保存视频及 AI 分析结果 (analysis_results)
-        end
-        BE-->>FE: 返回最终解析报告与提示词
-    end
-    
-    FE->>BE: 播放器请求视频流 (GET /proxy?url=...)
-    BE->>BE: SSRF 安全校验与代理转发 (带 Range Header)
-    BE-->>FE: 返回 206 分片流数据
-    FE-->>User: 静音循环流畅预览，创作者复制 Prompt
-```
-
----
 
 ## 🛠️ 技术架构
 
