@@ -1,17 +1,21 @@
-from fastapi import APIRouter, HTTPException, File, UploadFile
+from fastapi import APIRouter, HTTPException, File, UploadFile, Depends
+from sqlalchemy.orm import Session
 from pathlib import Path
 import shutil
 import uuid
+import json
 from server.app.services.analyzer_service import AnalyzerService
 from server.app.services.parser_service import ParserService
 from server.app.core.config import settings
+from server.app.db.base import get_db
+from server.app.db.models import Video, AnalysisResult
 
 router = APIRouter()
 analyzer_service = AnalyzerService()
 parser_service = ParserService()
 
 @router.post("/analyze")
-async def analyze_video_endpoint(video_path: str):
+async def analyze_video_endpoint(video_path: str, db: Session = Depends(get_db)):
     try:
         resolved_url = await parser_service.resolve_video_url(video_path)
     except ValueError as ve:
@@ -22,12 +26,40 @@ async def analyze_video_endpoint(video_path: str):
     if not is_url and not path.exists():
         raise HTTPException(status_code=404, detail="Video file not found")
     
-    try:
-        # Pass the string to support both local paths and URLs
-        result = await analyzer_service.analyze_video(resolved_url)
-        return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    # 仅对网络视频链接进行缓存
+    if is_url:
+        # 1. 查找是否存在已解析的视频
+        video = db.query(Video).filter(Video.url == resolved_url).first()
+        if video:
+            # 2. 查找是否有分析结果
+            analysis_record = db.query(AnalysisResult).filter(AnalysisResult.video_id == video.id).first()
+            if analysis_record:
+                try:
+                    return json.loads(analysis_record.content)
+                except Exception:
+                    pass
+        
+        # 3. 未命中缓存，开始分析并持久化
+        try:
+            # 创建 Video 记录
+            if not video:
+                platform = "douyin" if "douyin" in resolved_url else "toutiao" if "toutiao" in resolved_url else "other"
+                video = Video(url=resolved_url, platform=platform)
+                db.add(video)
+                db.commit()
+                db.refresh(video)
+                
+            result = await analyzer_service.analyze_video(resolved_url, video_id=video.id, db=db)
+            return result
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+    else:
+        # 本地视频不缓存
+        try:
+            result = await analyzer_service.analyze_video(resolved_url)
+            return result
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/upload")
 async def upload_and_analyze(file: UploadFile = File(...)):
