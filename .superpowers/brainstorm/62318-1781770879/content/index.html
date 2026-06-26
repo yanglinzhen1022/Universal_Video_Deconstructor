@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatAI Studio UI 升级方案对比</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: sans-serif; }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">CatAI Studio 界面重构方案</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- 方案 A -->
+            <div class="bg-white rounded-2xl shadow-lg border-2 border-transparent hover:border-orange-500 transition-all cursor-pointer overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b">
+                    <h2 class="text-xl font-bold text-gray-800">方案 A: 极简对话流 (Chat-like)</h2>
+                    <p class="text-sm text-gray-500 mt-1">类似 ChatGPT 的交互体验</p>
+                </div>
+                <div class="p-6">
+                    <div class="border rounded-xl h-64 bg-gray-50 flex flex-col p-4">
+                        <div class="flex-1 overflow-y-auto space-y-4">
+                            <div class="flex gap-4 items-end justify-end">
+                                <div class="bg-blue-500 text-white rounded-2xl rounded-br-none p-3 text-sm">
+                                    请分析这段视频：https://vjs.zencdn.net/v/oceans.mp4
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">👤</div>
+                            </div>
+                            <div class="flex gap-4 items-end">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">🐱</div>
+                                <div class="bg-white border rounded-2xl rounded-bl-none p-4 text-sm w-3/4 shadow-sm">
+                                    <div class="aspect-video bg-black rounded-lg mb-3 flex items-center justify-center text-white/50">视频预览</div>
+                                    <h4 class="font-bold text-orange-600 mb-2">核心卖点</h4>
+                                    <p class="text-gray-600 mb-2">展示了极佳的灵活性...</p>
+                                    <div class="bg-gray-100 p-2 rounded flex justify-between items-center">
+                                        <span class="font-mono text-xs">A cute cat jumping...</span>
+                                        <button class="bg-white border px-2 py-1 rounded text-xs">复制</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <input type="text" placeholder="粘贴视频直链..." class="flex-1 border rounded-full px-4 py-2 text-sm">
+                            <button class="bg-orange-500 text-white rounded-full p-2 w-10 h-10 flex items-center justify-center">↑</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 方案 B -->
+            <div class="bg-white rounded-2xl shadow-lg border-2 border-transparent hover:border-orange-500 transition-all cursor-pointer overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b">
+                    <h2 class="text-xl font-bold text-gray-800">方案 B: 专业解析台 (Workspace)</h2>
+                    <p class="text-sm text-gray-500 mt-1">沉浸式、分屏展示的专业工具体验</p>
+                </div>
+                <div class="p-6">
+                    <div class="border rounded-xl h-64 bg-gray-50 flex flex-col overflow-hidden">
+                        <!-- Header / Input -->
+                        <div class="bg-white p-4 border-b flex gap-4 items-center">
+                            <div class="text-xl">🐱</div>
+                            <input type="text" placeholder="输入视频直链开始分析..." class="flex-1 bg-gray-100 rounded-lg px-4 py-2 text-sm border-none">
+                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-bold">智能拆解</button>
+                        </div>
+                        <!-- Main Area -->
+                        <div class="flex-1 flex">
+                            <!-- Left: Video & Details -->
+                            <div class="w-1/2 p-4 border-r flex flex-col gap-4">
+                                <div class="bg-black aspect-video rounded-lg flex items-center justify-center text-white/50 text-xs">
+                                    高清视频预览
+                                </div>
+                                <div class="bg-white p-3 border rounded-lg flex-1">
+                                    <h4 class="font-bold text-xs text-gray-500 mb-2">解析状态</h4>
+                                    <div class="flex gap-2">
+                                        <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px]">抽取关键帧成功</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right: Prompt Editor -->
+                            <div class="w-1/2 bg-white flex flex-col">
+                                <div class="p-3 border-b bg-gray-50 font-bold text-sm text-gray-700">MiniMax 2.7 分析与提示词</div>
+                                <div class="p-4 flex-1 flex flex-col gap-2">
+                                    <div class="text-xs text-gray-600 mb-2 line-clamp-3">基于此风格，给出一个全新的 AI 视频创作建议...</div>
+                                    <textarea class="flex-1 border rounded p-2 text-xs font-mono bg-gray-50 resize-none" placeholder="生成的高质量 Prompt 将显示在这里..."></textarea>
+                                    <button class="bg-blue-600 text-white py-2 rounded text-sm w-full font-bold">一键复制 Prompt</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

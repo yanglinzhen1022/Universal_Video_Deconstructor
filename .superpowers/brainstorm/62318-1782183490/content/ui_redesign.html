@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Video Deconstructor UI (优化版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; @apply bg-gray-100; }
+        .card { @apply bg-white rounded-xl shadow-lg; }
+        .header-input { @apply px-4 py-2.5 rounded-full bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400; }
+        .btn { @apply px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200; }
+        .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+        .btn-secondary { @apply bg-gray-200 text-gray-800 hover:bg-gray-300; }
+        .panel-header { @apply text-lg font-bold text-gray-800 mb-4; }
+        .text-area { @apply w-full h-full p-4 border border-gray-200 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 p-4 flex items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
+                AI
+            </div>
+            <h1 class="text-2xl font-extrabold text-gray-800 tracking-tight">
+                Universal Video Deconstructor
+            </h1>
+        </div>
+        
+        <div class="flex items-center space-x-3">
+            <input type="text" placeholder="粘贴视频直链..." class="flex-1 w-96 header-input" />
+            <button class="btn btn-primary">解析链接</button>
+            <span class="text-gray-400">或</span>
+            <input type="file" id="fileUpload" class="hidden" />
+            <label for="fileUpload" class="btn btn-secondary cursor-pointer">上传本地视频</label>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex p-6 bg-gray-100 space-x-6">
+        <!-- Left Panel: Video Preview & Status -->
+        <section class="flex-1 flex flex-col space-y-6">
+            <div class="card p-4">
+                <h2 class="panel-header">视频预览</h2>
+                <div class="aspect-video bg-black rounded-lg flex items-center justify-center text-gray-400">
+                    <span class="text-lg">视频将在此处播放</span>
+                </div>
+            </div>
+            <div class="card p-4 flex-none">
+                <h2 class="panel-header">状态 & 日志</h2>
+                <div class="text-sm text-gray-600 font-mono bg-gray-50 p-3 rounded-lg border border-gray-200 h-24 overflow-y-auto">
+                    <p class="text-blue-600">▪️ 就绪，等待您的输入...</p>
+                    <p class="text-gray-500">▪️ 后端服务已连接</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: AI Analysis & Prompt Editor -->
+        <section class="w-1/2 flex flex-col space-y-6">
+            <div class="card p-6 flex-1 flex flex-col">
+                <h2 class="panel-header">AI 智能分析报告</h2>
+                <div class="flex-1 text-area bg-gray-50 text-gray-700 h-full overflow-y-auto">
+                    AI 分析报告将显示在这里：<br><br>
+                    核心卖点：<br>
+                    视觉特征：<br>
+                    创作建议：<br>
+                </div>
+            </div>
+            <div class="card p-6 flex-1 flex flex-col">
+                <h2 class="panel-header">提示词编辑区 (Prompt)</h2>
+                <textarea class="flex-1 text-area text-gray-800" placeholder="生成的Prompt将在此处显示，您可以进行修改..."></textarea>
+                <button class="btn btn-primary mt-4 self-end">一键复制 Prompt</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

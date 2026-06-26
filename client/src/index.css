@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'Inter', sans-serif; 
+  @apply bg-gradient-to-br from-blue-50 to-indigo-50 text-gray-800;
+}
+
+/* Custom styles for components to match the design */
+.module-card { 
+    @apply bg-white rounded-2xl shadow-xl border border-gray-100 p-6;
+    margin-bottom: 2rem; /* Space between modules */
+    transition: all 0.3s ease;
+    position: relative;
+}
+.module-card:last-child {
+    margin-bottom: 0; /* No margin for the last module */
+}
+.input-group { @apply flex space-x-3 mt-6; }
+.app-input { 
+    @apply flex-1 px-5 py-3 rounded-xl bg-gray-50 border border-blue-200 text-base text-gray-700 
+           focus:outline-none focus:ring-3 focus:ring-blue-400 focus:border-blue-500 
+           placeholder-gray-400 shadow-sm transition-all duration-300; 
+}
+.app-btn { 
+    @apply px-6 py-3 rounded-xl text-base font-bold transition-all duration-300 transform active:scale-95 shadow-md; 
+}
+.btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-300; }
+.btn-secondary { @apply bg-indigo-100 text-indigo-700 hover:bg-indigo-200 focus:ring-2 focus:ring-indigo-300; }
+.panel-header { @apply text-2xl font-extrabold text-gray-800 mb-6 flex items-center space-x-3; }
+.text-area { 
+    @apply w-full h-full p-5 border border-gray-200 rounded-xl text-base font-mono leading-relaxed 
+           bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 
+           resize-none shadow-inner; 
+}
+.ai-report-content { 
+    @apply text-base leading-relaxed text-gray-700 p-5 bg-blue-50 border border-blue-200 rounded-xl shadow-inner; 
+    min-height: 100px; /* Ensure visibility */
+}
+.ai-report-content strong { @apply text-blue-800 font-extrabold; }
+.ai-report-content ul { @apply list-disc list-inside mt-2; }
+.ai-report-content li { @apply mb-1; }
+.status-box { 
+    @apply bg-blue-50 text-blue-700 p-3 rounded-lg text-sm font-medium border border-blue-200 shadow-sm flex items-center space-x-2; 
+}
