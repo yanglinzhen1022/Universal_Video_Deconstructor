@@ -44,7 +44,7 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    Actor User as 创作者 (User)
+    actor User as 创作者 (User)
     participant FE as React 工作台 (Frontend)
     participant BE as FastAPI 服务端 (Backend)
     participant DB as SQLite 数据库 (DB)
