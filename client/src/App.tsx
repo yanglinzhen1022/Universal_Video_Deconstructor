@@ -30,7 +30,7 @@ function App() {
 
   const handleUrlAnalyze = async () => {
     if (!inputUrl.trim()) {
-      setStatus('请输入视频直链或抖音分享口令。');
+      setStatus('请输入视频直链。');
       return;
     }
     setIsProcessing(true);
@@ -197,7 +197,7 @@ function App() {
             <div className="flex items-center gap-3">
               <input 
                 type="text" 
-                placeholder="粘贴视频直链或抖音分享口令..." 
+                placeholder="粘贴视频直链..." 
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 transition-all shadow-sm" 
                 value={inputUrl}
                 onChange={(e) => setInputUrl(e.target.value)}
