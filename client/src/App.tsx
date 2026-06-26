@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { analyzeVideo, uploadAndAnalyze } from './api';
+import { analyzeVideo, uploadAndAnalyze, API_BASE } from './api';
 import type { Analysis } from './types';
 import { Copy, Check } from 'lucide-react'; 
 
@@ -165,11 +165,11 @@ function App() {
             <div className="flex-1 bg-black rounded-xl overflow-hidden flex items-center justify-center relative shadow-inner">
               {videoUrl ? (
                 (() => {
-                  const API_BASE = 'http://localhost:8000';
                   // 仅对以 http:// 或 https:// 开头的网络视频直链启用代理
                   const isNetworkUrl = 
                     (videoUrl.startsWith('http://') || videoUrl.startsWith('https://')) && 
-                    !videoUrl.startsWith(window.location.origin);
+                    !videoUrl.startsWith(window.location.origin) &&
+                    !videoUrl.startsWith(API_BASE);
                   
                   const videoSrc = isNetworkUrl 
                     ? `${API_BASE}/proxy?url=${encodeURIComponent(videoUrl)}` 

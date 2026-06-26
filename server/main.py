@@ -16,7 +16,10 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     
     import httpx
-    app.state.http_client = httpx.AsyncClient()
+    app.state.http_client = httpx.AsyncClient(
+        follow_redirects=True,
+        timeout=httpx.Timeout(10.0, read=None)
+    )
     
     yield
     

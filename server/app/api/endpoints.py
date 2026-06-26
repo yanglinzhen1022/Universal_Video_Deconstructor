@@ -1,6 +1,9 @@
 from fastapi import APIRouter, HTTPException, File, UploadFile, Depends, Request
 from fastapi.responses import StreamingResponse
 import httpx
+from urllib.parse import urlparse
+import socket
+import ipaddress
 from sqlalchemy.orm import Session
 from pathlib import Path
 import shutil
@@ -88,6 +91,28 @@ async def upload_and_analyze(file: UploadFile = File(...)):
 
 @router.get("/proxy")
 async def proxy_video(url: str, request: Request):
+    try:
+        parsed_url = urlparse(url)
+        if parsed_url.scheme not in ("http", "https"):
+            raise HTTPException(status_code=400, detail="Unsafe or invalid URL")
+        
+        host = parsed_url.hostname
+        if not host:
+            raise HTTPException(status_code=400, detail="Unsafe or invalid URL")
+        
+        try:
+            ip_str = socket.gethostbyname(host)
+            ip = ipaddress.ip_address(ip_str)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Unsafe or invalid URL")
+            
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast:
+            raise HTTPException(status_code=400, detail="Unsafe or invalid URL")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=400, detail="Unsafe or invalid URL")
+
     http_client = request.app.state.http_client
     headers = {
         "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",

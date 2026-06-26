@@ -8,6 +8,11 @@ from unittest.mock import AsyncMock, patch
 
 client = TestClient(app)
 
+@pytest.fixture(scope="module", autouse=True)
+def active_lifespan():
+    with client:
+        yield
+
 @pytest.fixture(autouse=True)
 def setup_db():
     Base.metadata.create_all(bind=engine)

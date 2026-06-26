@@ -67,3 +67,29 @@ def test_proxy_success_206(mock_send):
     assert response.headers.get("content-range") == "bytes 50-99/100"
     assert response.headers.get("content-length") == "50"
     assert response.content == b"chunk_slice"
+
+def test_proxy_ssrf_safety():
+    # Test local/loopback IP address
+    resp = client.get("/proxy", params={"url": "http://127.0.0.1/video.mp4"})
+    assert resp.status_code == 400
+    assert resp.json()["detail"] == "Unsafe or invalid URL"
+
+    # Test localhost hostname
+    resp = client.get("/proxy", params={"url": "http://localhost/video.mp4"})
+    assert resp.status_code == 400
+    assert resp.json()["detail"] == "Unsafe or invalid URL"
+
+    # Test private IP address
+    resp = client.get("/proxy", params={"url": "http://192.168.1.1/video.mp4"})
+    assert resp.status_code == 400
+    assert resp.json()["detail"] == "Unsafe or invalid URL"
+
+    # Test invalid scheme
+    resp = client.get("/proxy", params={"url": "ftp://example.com/video.mp4"})
+    assert resp.status_code == 400
+    assert resp.json()["detail"] == "Unsafe or invalid URL"
+
+    # Test malformed/invalid URL
+    resp = client.get("/proxy", params={"url": "not-a-url"})
+    assert resp.status_code == 400
+    assert resp.json()["detail"] == "Unsafe or invalid URL"
