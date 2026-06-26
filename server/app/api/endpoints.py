@@ -15,6 +15,7 @@ from server.app.db.models import Video, AnalysisResult
 router = APIRouter()
 analyzer_service = AnalyzerService()
 parser_service = ParserService()
+http_client = httpx.AsyncClient()
 
 @router.post("/analyze")
 async def analyze_video_endpoint(video_path: str, db: Session = Depends(get_db)):
@@ -97,11 +98,10 @@ async def proxy_video(url: str, request: Request):
     if range_header:
         headers["Range"] = range_header
 
-    client = httpx.AsyncClient()
-    
+    response = None
     try:
-        req = client.build_request("GET", url, headers=headers)
-        response = await client.send(req, stream=True)
+        req = http_client.build_request("GET", url, headers=headers)
+        response = await http_client.send(req, stream=True)
         
         status_code = response.status_code
         content_length = response.headers.get("content-length")
@@ -123,7 +123,6 @@ async def proxy_video(url: str, request: Request):
                     yield chunk
             finally:
                 await response.aclose()
-                await client.aclose()
                 
         return StreamingResponse(
             stream_generator(),
@@ -132,6 +131,7 @@ async def proxy_video(url: str, request: Request):
             headers=resp_headers
         )
     except Exception as e:
-        await client.aclose()
+        if response is not None:
+            await response.aclose()
         raise HTTPException(status_code=500, detail=f"Proxy error: {str(e)}")
 

@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from server.app.core.config import settings
-from server.app.api.endpoints import router as api_router
+from server.app.api.endpoints import router as api_router, http_client
 from server.app.api.trends import router as trends_router
 from server.app.db.base import engine, Base
 
@@ -16,6 +16,8 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     
     yield
+    
+    await http_client.aclose()
 
 app = FastAPI(title="CatAI Studio API", lifespan=lifespan)
 
