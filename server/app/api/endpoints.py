@@ -1,4 +1,6 @@
-from fastapi import APIRouter, HTTPException, File, UploadFile, Depends
+from fastapi import APIRouter, HTTPException, File, UploadFile, Depends, Request
+from fastapi.responses import StreamingResponse
+import httpx
 from sqlalchemy.orm import Session
 from pathlib import Path
 import shutil
@@ -83,3 +85,53 @@ async def upload_and_analyze(file: UploadFile = File(...)):
         if file_path.exists():
             file_path.unlink(missing_ok=True)
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/proxy")
+async def proxy_video(url: str, request: Request):
+    headers = {
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
+    }
+    
+    # 转发客户端的 Range 头，这对视频拖动播放非常重要
+    range_header = request.headers.get("range")
+    if range_header:
+        headers["Range"] = range_header
+
+    client = httpx.AsyncClient()
+    
+    try:
+        req = client.build_request("GET", url, headers=headers)
+        response = await client.send(req, stream=True)
+        
+        status_code = response.status_code
+        content_length = response.headers.get("content-length")
+        content_range = response.headers.get("content-range")
+        content_type = response.headers.get("content-type", "video/mp4")
+        
+        resp_headers = {
+            "Accept-Ranges": "bytes",
+            "Access-Control-Allow-Origin": "*",
+        }
+        if content_length:
+            resp_headers["Content-Length"] = content_length
+        if content_range:
+            resp_headers["Content-Range"] = content_range
+            
+        async def stream_generator():
+            try:
+                async for chunk in response.aiter_bytes(chunk_size=1024 * 64):
+                    yield chunk
+            finally:
+                await response.aclose()
+                await client.aclose()
+                
+        return StreamingResponse(
+            stream_generator(),
+            status_code=status_code,
+            media_type=content_type,
+            headers=resp_headers
+        )
+    except Exception as e:
+        await client.aclose()
+        raise HTTPException(status_code=500, detail=f"Proxy error: {str(e)}")
+
