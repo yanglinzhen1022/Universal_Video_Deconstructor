@@ -5,6 +5,11 @@ from unittest.mock import AsyncMock, patch, MagicMock
 
 client = TestClient(app)
 
+@pytest.fixture(scope="module", autouse=True)
+def active_lifespan():
+    with client:
+        yield
+
 def test_proxy_not_found():
     # 模拟没有参数时报 422
     response = client.get("/proxy")

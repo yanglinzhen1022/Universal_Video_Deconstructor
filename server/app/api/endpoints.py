@@ -15,7 +15,6 @@ from server.app.db.models import Video, AnalysisResult
 router = APIRouter()
 analyzer_service = AnalyzerService()
 parser_service = ParserService()
-http_client = httpx.AsyncClient()
 
 @router.post("/analyze")
 async def analyze_video_endpoint(video_path: str, db: Session = Depends(get_db)):
@@ -89,6 +88,7 @@ async def upload_and_analyze(file: UploadFile = File(...)):
 
 @router.get("/proxy")
 async def proxy_video(url: str, request: Request):
+    http_client = request.app.state.http_client
     headers = {
         "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
     }
