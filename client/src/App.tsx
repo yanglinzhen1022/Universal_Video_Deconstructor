@@ -164,7 +164,28 @@ function App() {
             <h2 className="text-base font-bold text-gray-800 mb-4 shrink-0">视频预览</h2>
             <div className="flex-1 bg-black rounded-xl overflow-hidden flex items-center justify-center relative shadow-inner">
               {videoUrl ? (
-                <video src={videoUrl} controls autoPlay muted loop className="w-full h-full object-contain"></video>
+                (() => {
+                  const API_BASE = 'http://localhost:8000';
+                  // 仅对以 http:// 或 https:// 开头的网络视频直链启用代理
+                  const isNetworkUrl = 
+                    (videoUrl.startsWith('http://') || videoUrl.startsWith('https://')) && 
+                    !videoUrl.startsWith(window.location.origin);
+                  
+                  const videoSrc = isNetworkUrl 
+                    ? `${API_BASE}/proxy?url=${encodeURIComponent(videoUrl)}` 
+                    : videoUrl;
+                    
+                  return (
+                    <video 
+                      src={videoSrc} 
+                      controls 
+                      autoPlay 
+                      muted 
+                      loop 
+                      className="w-full h-full object-contain"
+                    ></video>
+                  );
+                })()
               ) : (
                 <span className="text-gray-400 text-sm font-medium">视频将在此处播放</span>
               )}
