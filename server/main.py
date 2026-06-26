@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
     
     await app.state.http_client.aclose()
 
-app = FastAPI(title="CatAI Studio API", lifespan=lifespan)
+app = FastAPI(title="Universal Video Deconstructor API", lifespan=lifespan)
 
 # Add CORS middleware
 app.add_middleware(

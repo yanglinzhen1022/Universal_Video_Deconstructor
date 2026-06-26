@@ -35,7 +35,7 @@ class AnalyzerService:
         
         try:
             if is_url:
-                temp_dir = Path(tempfile.gettempdir()) / "cataistudio_downloads"
+                temp_dir = Path(tempfile.gettempdir()) / "videodeconstructor_downloads"
                 temp_dir.mkdir(parents=True, exist_ok=True)
                 local_path = temp_dir / f"temp_{hash(video_url)}.mp4"
                 temp_downloaded_file = local_path

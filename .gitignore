@@ -20,3 +20,7 @@ frames/
 # IDEs
 .vscode/
 .idea/
+
+# DB and Superpowers cache
+*.db
+.superpowers/
