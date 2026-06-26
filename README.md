@@ -8,14 +8,15 @@
   <img src="https://img.shields.io/badge/MiniMax_AI-2.7-purple?style=for-the-badge" alt="MiniMax" />
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" />
 </p>
+**Universal Video Deconstructor** 是一款为新媒体创作者、AI 视频导演和爆款内容研究员打造的原生 **多模态视频内容拆解与智能重构工作站**。
+
+只需粘贴一个视频直链或直接上传本地视频，系统将自动利用 **OpenCV** 进行像素级智能抽帧，结合 **MiniMax 2.7 多模态大模型 (MiniMax-Text-01)** 深度解构画面，精准提取黄金卖点、镜头特征和视觉细节，并生成适配 Kling (可灵)、Veo (Google)、Midjourney 等平台的专业 AI 创作提示词 (Prompt)。
+
+---
 
 <p align="center">
   <img src="docs/images/workbench_mockup.jpg" alt="Universal Video Deconstructor Mockup" width="800" />
 </p>
-
-**Universal Video Deconstructor** 是一款为新媒体创作者、AI 视频导演和爆款内容研究员打造的原生 **多模态视频内容拆解与智能重构工作站**。
-
-只需粘贴一个视频直链或直接上传本地视频，系统将自动利用 **OpenCV** 进行像素级智能抽帧，结合 **MiniMax 2.7 多模态大模型 (MiniMax-Text-01)** 深度解构画面，精准提取黄金卖点、镜头特征和视觉细节，并生成适配 Kling (可灵)、Veo (Google)、Midjourney 等平台的专业 AI 创作提示词 (Prompt)。
 
 ---
 
